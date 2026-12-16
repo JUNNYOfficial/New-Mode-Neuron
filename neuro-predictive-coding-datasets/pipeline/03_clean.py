@@ -9,50 +9,11 @@ from __future__ import annotations
 import argparse
 import logging
 from pathlib import Path
-from typing import Any
 
 import common
+from screening import check_veto, grade, score_conformance
 
 log = logging.getLogger("clean")
-
-
-def applicable_tags(cfg: dict, modality: str) -> list[str]:
-    return list(cfg["criteria"]["modality_applicability"].get(modality, []))
-
-
-def collect_tags(manifest: dict) -> set[str]:
-    pc = manifest.get("pc_criteria", {}) or {}
-    tags: set[str] = set()
-    for key in ("efficient_coding", "predictive_coding"):
-        for t in pc.get(key, []) or []:
-            tags.add(t)
-    return tags
-
-
-def score_conformance(cfg: dict, manifest: dict) -> tuple[set[str], float]:
-    """按模态适用标准计算加权覆盖率，返回 (命中标签集, 评分)。"""
-    modality = manifest.get("modality", "")
-    applicable = applicable_tags(cfg, modality)
-    tags = collect_tags(manifest)
-    weights = cfg["criteria"]["conformance"].get("weights", {})
-    if not applicable:
-        return tags, 0.0
-    total = sum(float(weights.get(t, 1.0)) for t in applicable)
-    hit = sum(float(weights.get(t, 1.0)) for t in applicable if t in tags)
-    return tags, round(hit / total, 3)
-
-
-def check_veto(manifest: dict) -> list[str]:
-    """一票否决项（骨架级启发式，正式判定仍需人工复核）。"""
-    reasons: list[str] = []
-    license_ = (manifest.get("license") or "").strip().lower()
-    if not license_ or license_ in {"unknown", "na", "n/a", "unspecified"}:
-        reasons.append("许可不明确")
-    if manifest.get("access") == "restricted":
-        reasons.append("受限数据，需确认可获取方式")
-    if not manifest.get("modality"):
-        reasons.append("关键元数据缺失(模态)")
-    return reasons
 
 
 def clean_by_modality(manifest: dict) -> None:
@@ -96,18 +57,6 @@ def _clean_ephys() -> None:
 
 def _clean_connectome() -> None:
     log.warning("TODO: 连接矩阵归一化 / 层级方向标注")
-
-
-def grade(cfg: dict, score: float, veto: list[str]) -> str:
-    if veto:
-        return "C (需人工复核)"
-    high = cfg["criteria"]["conformance"]["high_threshold"]
-    mid = cfg["criteria"]["conformance"]["mid_threshold"]
-    if score >= high:
-        return "A"
-    if score >= mid:
-        return "B"
-    return "C"
 
 
 def write_quality_report(

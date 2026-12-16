@@ -68,9 +68,11 @@ flowchart TD
 | --- | --- | --- |
 | `config.json` | 全局 | 路径、E/P 标签、模态适用标准、阈值与权重 |
 | `common.py` | 全局 | 配置加载、路径解析、日志、JSON 读写 |
-| `01_fetch.py` | 阶段一 1.1 | provider 注册表 + 候选入库（真实 provider 待实现，含 mock） |
+| `01_fetch.py` | 阶段一 1.1 | 检索候选（OpenNeuro/DANDI 已实现，Allen/mock 占位） |
+| `screening.py` | 阶段一/二 | 共享：模态推断、E/P 打标、评分、否决、分级 |
 | `02_validate.py` | 阶段一 1.5 | manifest 校验（jsonschema，缺失时回退最小校验） |
-| `03_clean.py` | 阶段二 | 科学打分、一票否决、分模态清洗(桩)、质量报告 |
+| `03_clean.py` | 阶段二 | 单数据集二次清洗：打分、分模态清洗(桩)、质量报告 |
+| `04_screen.py` | 阶段一/二 | 批量多轮筛选：模态 -> 访问 -> 打标 -> 评分分级 |
 
 CLI 示例：
 
