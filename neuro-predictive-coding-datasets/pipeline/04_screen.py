@@ -52,7 +52,7 @@ def round2_access(candidates: list[dict]) -> tuple[list[dict], list[dict]]:
 def round3_tagging(candidates: list[dict]) -> list[dict]:
     for c in candidates:
         text = c.get("raw_keywords", "") or c.get("name", "")
-        c["pc_criteria"] = screening.infer_pc_tags(text)
+        c["pc_criteria"] = screening.infer_pc_tags(text, c.get("modality"))
     return candidates
 
 

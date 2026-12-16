@@ -128,6 +128,8 @@ TAG_RULES: list[tuple[str, list[str]]] = [
 
 TARGET_MODALITIES = {"fmri", "eeg", "meg", "calcium_imaging", "electrophysiology", "connectomics"}
 
+IMAGING_MODALITIES = {"fmri", "calcium_imaging"}
+
 VISUAL_STIMULUS_PATTERNS = [
     r"\b(?:image|images|scene|scenes|visual|picture|pictures|photo|photos|movie|movies|video|videos|film|films|clip|clips|grating|gratings)\b",
 ]
@@ -149,7 +151,7 @@ def infer_modality(text: str) -> str | None:
     return None
 
 
-def infer_pc_tags(text: str) -> dict[str, list[str]]:
+def infer_pc_tags(text: str, modality: str | None = None) -> dict[str, list[str]]:
     efficient: list[str] = []
     predictive: list[str] = []
     for tag, patterns in TAG_RULES:
@@ -167,6 +169,10 @@ def infer_pc_tags(text: str) -> dict[str, list[str]]:
     # 自然刺激(E1) + 视觉/图像刺激 => 刺激统计可计算 => 补 E3。
     if "E1" in eff and _is_visual_stimulus(text):
         eff.add("E3")
+
+    # E3 限定在成像类模态（fMRI / 钙成像）；非成像模态不保留 E3。
+    if modality is not None and modality not in IMAGING_MODALITIES:
+        eff.discard("E3")
 
     return {
         "efficient_coding": sorted(eff),
