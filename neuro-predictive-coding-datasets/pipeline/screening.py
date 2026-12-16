@@ -1,89 +1,151 @@
 """筛选与评分共享逻辑：模态推断、E/P 标签推断、符合度评分、一票否决、分级。
 
-供 03_clean.py（单数据集二次清洗）与 04_screen.py（批量多轮筛选）复用。
-关键词映射为启发式初筛，正式判定需人工复核或读取结构化元数据。
+打标采用「词边界正则 + 证据规则」，避免子串误匹配（如 meg⊂omega、mri⊂fmri、
+cortex 泛化触发层级标签）。仍为启发式初筛，正式判定需人工复核或结构化元数据。
 """
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
-# 关键词 -> 目标模态（顺序即优先级，先命中先返回）
-MODALITY_KEYWORDS: list[tuple[str, list[str]]] = [
-    ("fmri", ["fmri", "functional mri", "functional magnetic", "bold", "mri"]),
-    ("meg", ["magnetoencephalog", " meg", "meg "]),
-    ("eeg", ["electroencephalog", " eeg", "eeg "]),
+# 模态 -> 正则模式（顺序即优先级，先命中先返回）
+MODALITY_RULES: list[tuple[str, list[str]]] = [
+    ("fmri", [r"\bfmri\b", r"\bmri\b", r"\bfunctional\s+mri\b", r"\bbold\b"]),
+    ("meg", [r"\bmeg\b", r"\bmagnetoencephal\w*\b"]),
+    ("eeg", [r"\beeg\b", r"\belectroencephal\w*\b"]),
     (
         "calcium_imaging",
-        [
-            "calcium imaging",
-            "two-photon",
-            "two photon",
-            "2-photon",
-            "cell population imaging",
-            "miniscope",
-            "ca2+ imaging",
-        ],
+        [r"\bcalcium\b", r"\btwo[- ]?photon\b", r"\b2[- ]?photon\b", r"\bminiscope\b", r"\bcell\s+population\s+imaging\b", r"\bca2\b"],
     ),
     (
         "connectomics",
         [
-            "connectom",
-            "electron microscopy",
-            "em volume",
-            "dwi",
-            "dti",
-            "tractograph",
-            "white matter",
-            "structural connectivity",
+            r"\bconnectom\w*\b",
+            r"\belectron\s+microscopy\b",
+            r"\bdwi\b",
+            r"\bdti\b",
+            r"\btractograph\w*\b",
+            r"\bwhite\s+matter\b",
+            r"\bstructural\s+connectivity\b",
         ],
     ),
     (
         "electrophysiology",
         [
-            "electrophysiolog",
-            "neuropixel",
-            "spike",
-            "local field potential",
-            "lfp",
-            "single-unit",
-            "single unit",
-            "multi-unit",
-            "extracellular",
-            "intracellular",
-            "patch clamp",
+            r"\belectrophysiolog\w*\b",
+            r"\bneuropixel\w*\b",
+            r"\bspike\w*\b",
+            r"\blfp\b",
+            r"\blocal\s+field\s+potential\b",
+            r"\bsingle[- ]?unit\b",
+            r"\bmulti[- ]?unit\b",
+            r"\bextracellular\b",
+            r"\bintracellular\b",
+            r"\bpatch[- ]?clamp\b",
         ],
     ),
 ]
 
-# 关键词 -> E/P 标签（启发式，同一关键词可命中多个标签）
-TAG_KEYWORDS: list[tuple[str, list[str]]] = [
-    ("E1", ["natural scene", "natural image", "naturalistic", "natural movie", "natural sound", "natural speech", "natural stimuli", "natural video"]),
-    ("E3", ["natural scene", "natural image", "natural sound", "natural speech", "naturalistic"]),
-    ("P1", ["movie", "speech", "video", "sequence", "time series", "music", "story", "narrative", "dynamic"]),
-    ("P2", ["oddball", "mmn", "mismatch negativity", "omission", "surprise", "deviance", "novelty"]),
-    ("P3", ["cortex", "cortical", "hierarch", "multi-region", "multi region", "cross-region", "whole brain", "whole-brain"]),
-    ("P4", ["laminar", "layer", "feedforward", "feedback", "top-down", "bottom-up"]),
-    ("P5", ["expectation", "predictive", "prediction", "prior", "cue", "anticipat", "probabilistic"]),
+# E/P 标签 -> 正则模式（命中任一即赋该标签）
+TAG_RULES: list[tuple[str, list[str]]] = [
+    (
+        "E1",
+        [r"\bnaturalistic\b", r"\bnatural\s+(?:image|images|scene|scenes|sound|sounds|speech|movie|movies|video|videos|stimul\w*)\b"],
+    ),
+    (
+        "E3",
+        [r"\bnatural\s+(?:image|images|scene|scenes|sound|sounds|speech|visual)\b", r"\bnatural\s+statistic\w*\b"],
+    ),
+    (
+        "P1",
+        [
+            r"\b(?:movie|movies|film|films|video|videos|speech|music|melody|narrative|story|stories|sentence|sentences|syllable|syllables|serial)\b",
+            r"\bsequence\w*\b",
+            r"\btemporal\s+(?:sequence|structure|dynamic\w*|pattern)\b",
+        ],
+    ),
+    (
+        "P2",
+        [
+            r"\boddball\b",
+            r"\bmmn\b",
+            r"\bmismatch\s+negativity\b",
+            r"\bomission\b",
+            r"\bsurprise\b",
+            r"\bdevian\w*\b",
+            r"\bnovelty\b",
+            r"\bprediction\s+error\b",
+            r"\bunexpected\b",
+            r"\bviolation\b",
+        ],
+    ),
+    (
+        "P3",
+        [
+            r"\bhierarch\w*\b",
+            r"\bwhole[- ]?brain\b",
+            r"\bmulti[- ]?region\w*\b",
+            r"\bcross[- ]?region\w*\b",
+            r"\bnetwork\w*\b",
+            r"\bcircuit\w*\b",
+            r"\bloop\w*\b",
+            r"\bcortico[- ]\w+\b",
+            r"\bthalamo[- ]\w+\b",
+            r"\bcerebellar\b",
+            r"\b(?:across|between)\s+(?:areas|regions|structures)\b",
+        ],
+    ),
+    (
+        "P4",
+        [
+            r"\blaminar\b",
+            r"\blayers?\b",
+            r"\bfeed[- ]?forward\b",
+            r"\bback[- ]?ward\b",
+            r"\bfeedback\b",
+            r"\btop[- ]?down\b",
+            r"\bbottom[- ]?up\b",
+            r"\brecurrent\b",
+            r"\bmicrocircuit\b",
+            r"\bcanonical\s+circuit\b",
+        ],
+    ),
+    (
+        "P5",
+        [
+            r"\bexpectation\w*\b",
+            r"\bpredictive\b",
+            r"\bpredictions?\b",
+            r"\bpriors?\b",
+            r"\bcue\w*\b",
+            r"\banticipat\w*\b",
+            r"\bprobabil\w*\b",
+            r"\blikelihood\b",
+        ],
+    ),
 ]
 
 TARGET_MODALITIES = {"fmri", "eeg", "meg", "calcium_imaging", "electrophysiology", "connectomics"}
 
 
-def infer_modality(text: str) -> str | None:
+def _match_any(text: str, patterns: list[str]) -> bool:
     t = (text or "").lower()
-    for modality, kws in MODALITY_KEYWORDS:
-        if any(k in t for k in kws):
+    return any(re.search(p, t) for p in patterns)
+
+
+def infer_modality(text: str) -> str | None:
+    for modality, patterns in MODALITY_RULES:
+        if _match_any(text, patterns):
             return modality
     return None
 
 
 def infer_pc_tags(text: str) -> dict[str, list[str]]:
-    t = (text or "").lower()
     efficient: list[str] = []
     predictive: list[str] = []
-    for tag, kws in TAG_KEYWORDS:
-        if not any(k in t for k in kws):
+    for tag, patterns in TAG_RULES:
+        if not _match_any(text, patterns):
             continue
         if tag.startswith("E"):
             efficient.append(tag)

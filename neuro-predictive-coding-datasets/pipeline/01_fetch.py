@@ -36,6 +36,18 @@ def _as_list(v) -> list:
     return list(v)
 
 
+def _to_text(v) -> str:
+    if v is None:
+        return ""
+    if isinstance(v, str):
+        return v
+    if isinstance(v, (list, tuple)):
+        return " ".join(_to_text(x) for x in v)
+    if isinstance(v, dict):
+        return " ".join(_to_text(x) for x in v.values())
+    return str(v)
+
+
 def _extract_license(meta: dict) -> str | None:
     lic = meta.get("license")
     if not lic:
@@ -57,7 +69,7 @@ def provider_openneuro(query: str, limit: int = 40) -> list[dict]:
     gql = {
         "query": (
             "query($first: Int) { datasets(first: $first) "
-            "{ edges { node { id name public metadata { modalities species } "
+            "{ edges { node { id name public metadata { modalities species studyDesign studyDomain tasksCompleted } "
             "latestSnapshot { description { Name } readme } } } } }"
         ),
         "variables": {"first": limit},
@@ -78,6 +90,9 @@ def provider_openneuro(query: str, limit: int = 40) -> list[dict]:
         snap = node.get("latestSnapshot") or {}
         desc_name = (snap.get("description") or {}).get("Name") or ""
         readme = (snap.get("readme") or "")[:2500]
+        study_design = _to_text(meta.get("studyDesign"))
+        study_domain = _to_text(meta.get("studyDomain"))
+        tasks = _to_text(meta.get("tasksCompleted"))
         records.append(
             {
                 "id": f"openneuro:{did}",
@@ -89,7 +104,9 @@ def provider_openneuro(query: str, limit: int = 40) -> list[dict]:
                 "n_subjects": None,
                 "species": species,
                 "source_modalities": modalities,
-                "raw_keywords": " ".join([name, desc_name, readme] + modalities + species),
+                "raw_keywords": " ".join(
+                    [name, desc_name, readme, study_design, study_domain, tasks] + modalities + species
+                ),
             }
         )
     return records
@@ -135,9 +152,11 @@ def provider_dandi(query: str, limit: int = 40) -> list[dict]:
             measured = _as_list(summary.get("variableMeasured"))
             description = meta.get("description") or ""
             keywords = [str(k) for k in _as_list(meta.get("keywords"))]
+            study_target = _to_text(meta.get("studyTarget"))
+            protocol = _to_text(meta.get("protocol"))
             record["source_modalities"] = approaches
             record["raw_keywords"] = " ".join(
-                [name, description] + keywords + approaches + techniques + [str(m) for m in measured]
+                [name, description, study_target, protocol] + keywords + approaches + techniques + [str(m) for m in measured]
             )
         except Exception as e:  # 单个 dandiset 失败不阻断整体
             log.warning("跳过 %s: %s", ident, e)
