@@ -1,0 +1,43 @@
+{
+  "paths": {
+    "inventories": "../inventories",
+    "datasets": "../datasets",
+    "quality": "../quality",
+    "schema": "../schema/dataset.schema.json"
+  },
+  "criteria": {
+    "efficient_coding": {
+      "E1": "自然刺激 + 神经响应配对",
+      "E2": "响应统计量可计算",
+      "E3": "刺激统计结构可用",
+      "E4": "感受野 / 调谐可估"
+    },
+    "predictive_coding": {
+      "P1": "时间 / 序列结构",
+      "P2": "预测误差标记 (oddball/MMN/omission)",
+      "P3": "层级 / 多脑区",
+      "P4": "反馈 / 前馈或层流",
+      "P5": "预期 / 先验操控"
+    },
+    "modality_applicability": {
+      "fmri": ["E1", "E3", "P1", "P2", "P3", "P5"],
+      "eeg": ["E1", "E3", "P1", "P2", "P3", "P5"],
+      "meg": ["E1", "E3", "P1", "P2", "P3", "P5"],
+      "calcium_imaging": ["E1", "E2", "E3", "E4", "P1", "P3", "P4"],
+      "electrophysiology": ["E1", "E2", "E3", "E4", "P1", "P3", "P4"],
+      "connectomics": ["P3", "P4"],
+      "multi_modal": ["E1", "E2", "E3", "E4", "P1", "P2", "P3", "P4", "P5"]
+    },
+    "conformance": {
+      "high_threshold": 0.7,
+      "mid_threshold": 0.4,
+      "weights": { "P2": 1.5, "P4": 1.5 }
+    }
+  },
+  "veto_reasons": [
+    "许可不明确或不可商用",
+    "刺激与神经记录无法对应",
+    "关键元数据缺失且无法补全",
+    "数据量不足以支撑统计判定"
+  ]
+}

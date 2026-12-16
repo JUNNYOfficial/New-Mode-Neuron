@@ -1,0 +1,734 @@
+{
+  "candidates": [
+    {
+      "id": "dandi:000003",
+      "name": "Physiological Properties and Behavioral Correlates of Hippocampal Granule Cells and Mossy Cells",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000003",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 1887.65,
+      "n_subjects": 16,
+      "species": [
+        "Mus musculus - House mouse"
+      ],
+      "source_modalities": [
+        "behavioral approach",
+        "electrophysiological approach"
+      ],
+      "raw_keywords": "Physiological Properties and Behavioral Correlates of Hippocampal Granule Cells and Mossy Cells Silicon probe recordings from the dentate gyrus and CA3 of 16 freely moving mice (101 sessions), from Senzai and Buzsaki (2017), \"Physiological Properties and Behavioral Correlates of Hippocampal Granule Cells and Mossy Cells\", Neuron 93, 691-704. Each file is one recording session: the sorted units with the lab's cell types and spike waveforms, the LFP, brain states, dentate spikes, light pulses for optogenetic tagging, the lab's tables of monosynaptic connections and synchronous pairs, and positions and trials on the circular T-maze and in open fields.\n\nFifteen of the mice are in the paper's Table S1. YutaMouse57 (8 sessions, 465 units) is not part of the paper: it is not in Table S1 and its units are not in the paper's counts. The paper's sixteenth mouse, YM21, recorded with a 32-site linear probe for the depth profile of dentate spikes (Figure 1B), is not in this dandiset. cell types current source density laminar recordings oscillations mossy cells granule cells optogenetics electrophysiology local field potential spikes neural activity spatial navigation theta maze behavioral approach electrophysiological approach spike sorting technique signal filtering technique behavioral technique surgical technique multi electrode extracellular electrophysiology recording technique analytical technique Units SpatialSeries ProcessingModule ElectrodeGroup LFP ElectricalSeries Position"
+    },
+    {
+      "id": "dandi:000004",
+      "name": "A NWB-based dataset and processing pipeline of human single-neuron activity during a declarative memory task",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000004",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 6.2,
+      "n_subjects": 59,
+      "species": [
+        "Human"
+      ],
+      "source_modalities": [
+        "electrophysiological approach"
+      ],
+      "raw_keywords": "A NWB-based dataset and processing pipeline of human single-neuron activity during a declarative memory task A challenge for data sharing in systems neuroscience is the multitude of different data formats used. Neurodata Without Borders: Neurophysiology 2.0 (NWB:N) has emerged as a standardized data format for the storage of cellular-level data together with meta-data, stimulus information, and behavior. A key next step to facilitate NWB:N adoption is to provide easy to use processing pipelines to import/export data from/to NWB:N. Here, we present a NWB-formatted dataset of 1863 single neurons recorded from the medial temporal lobes of 59 human subjects undergoing intracranial monitoring while they performed a recognition memory task. We provide code to analyze and export/import stimuli, behavior, and electrophysiological recordings to/from NWB in both MATLAB and Python. The data files are NWB:N compliant, which affords interoperability between programming languages and operating systems. This combined data and code release is a case study for how to utilize NWB:N for human single-neuron recordings and enables easy re-use of this hard-to-obtain data for both teaching and research on the mechanisms of human memory. cognitive neuroscience data standardization decision making declarative memory neurophysiology neurosurgery NWB open source single-neurons electrophysiological approach spike sorting technique surgical technique Units ElectrodeGroup"
+    },
+    {
+      "id": "dandi:000005",
+      "name": "Electrophysiology data from thalamic and cortical neurons during somatosensation",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000005",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 46.44,
+      "n_subjects": 55,
+      "species": [
+        "House mouse"
+      ],
+      "source_modalities": [
+        "electrophysiological approach",
+        "optogenetic approach"
+      ],
+      "raw_keywords": "Electrophysiology data from thalamic and cortical neurons during somatosensation intracellular and extracellular electrophysiology recordings performed on mouse barrel cortex and ventral posterolateral nucleus (vpm) in whisker-based object locating task. electrophysiological approach optogenetic approach current clamp technique surgical technique spike sorting technique CurrentClampStimulusSeries CurrentClampSeries OptogeneticSeries ElectrodeGroup Units"
+    },
+    {
+      "id": "dandi:000006",
+      "name": "Mouse anterior lateral motor cortex (ALM) in delay response task",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000006",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 0.14,
+      "n_subjects": 12,
+      "species": [
+        "House mouse"
+      ],
+      "source_modalities": [
+        "electrophysiological approach",
+        "behavioral approach"
+      ],
+      "raw_keywords": "Mouse anterior lateral motor cortex (ALM) in delay response task Extracellular electrophysiology recordings performed on mouse anterior lateral motor cortex (ALM) in delay response task. Neural activity from two neuron populations, pyramidal track upper and lower, were characterized, in relation to movement execution. Some files, as originally (re)distributed from e.g. http://datasets.datalad.org/?dir=/labs/svoboda/Economo_2018 were found to be broken and would not be able available among reorganized files under sub-* directories. electrophysiological approach behavioral approach behavioral technique spike sorting technique surgical technique Units ElectrodeGroup BehavioralEvents"
+    },
+    {
+      "id": "dandi:000007",
+      "name": "A cortico-cerebellar loop for motor planning",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000007",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 0.2,
+      "n_subjects": 13,
+      "species": [
+        "House mouse"
+      ],
+      "source_modalities": [
+        "electrophysiological approach"
+      ],
+      "raw_keywords": "A cortico-cerebellar loop for motor planning Extracellular recording in ALM electrophysiological approach surgical technique spike sorting technique Units ElectrodeGroup"
+    },
+    {
+      "id": "dandi:000008",
+      "name": "Phenotypic variation within and across transcriptomic cell types in mouse motor cortex",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000008",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 11.92,
+      "n_subjects": 266,
+      "species": [
+        "House mouse"
+      ],
+      "source_modalities": [],
+      "raw_keywords": "Phenotypic variation within and across transcriptomic cell types in mouse motor cortex We used Patch-seq to combine patch-clamp recording, biocytin staining, and single-cell RNA sequencing of over 1300 neurons in adult mouse motor cortex, providing a comprehensive morpho-electric annotation of almost all transcriptomically defined neural cell types. Contained in this dandiset are the intracellular electrophysiological recordings. See Dandiset #35 for an additional dataset, recorded under the physiological temperature.  Patch-seq cortex motor cortex mouse"
+    },
+    {
+      "id": "dandi:000009",
+      "name": "Maintenance of persistent activity in a frontal thalamocortical loop",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000009",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 12.92,
+      "n_subjects": 31,
+      "species": [
+        "House mouse"
+      ],
+      "source_modalities": [
+        "electrophysiological approach",
+        "behavioral approach",
+        "optogenetic approach"
+      ],
+      "raw_keywords": "Maintenance of persistent activity in a frontal thalamocortical loop We recorded spikes from the ALM and thalamus during tactile discrimination  with a delayed directional response. Here we show that, similar to ALM  neurons, thalamic neurons exhibited selective persistent delay activity  that predicted movement direction. Unilateral photoinhibition of delay  activity in the ALM or thalamus produced contralesional neglect.  Photoinhibition of the thalamus caused a short-latency and near-complete  collapse of ALM activity. Similarly, photoinhibition of the ALM diminished  thalamic activity. Our results show that the thalamus is a circuit hub in  motor preparation and suggest that persistent activity requires reciprocal  excitation across multiple brain areas. electrophysiological approach behavioral approach optogenetic approach surgical technique spike sorting technique current clamp technique behavioral technique analytical technique Units ElectrodeGroup ProcessingModule BehavioralTimeSeries CurrentClampStimulusSeries OptogeneticSeries"
+    },
+    {
+      "id": "dandi:000010",
+      "name": "A motor cortex circuit for motor planning and movement",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000010",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 40.01,
+      "n_subjects": 23,
+      "species": [
+        "House mouse"
+      ],
+      "source_modalities": [
+        "electrophysiological approach",
+        "behavioral approach",
+        "microscopy approach; cell population imaging"
+      ],
+      "raw_keywords": "A motor cortex circuit for motor planning and movement Data from \"A motor cortex circuit for motor planning and movement\" Li et al. Nature 2015 electrophysiological approach behavioral approach microscopy approach; cell population imaging surgical technique behavioral technique spike sorting technique BehavioralTimeSeries Units ElectrodeGroup BehavioralEvents PlaneSegmentation"
+    },
+    {
+      "id": "dandi:000011",
+      "name": "Robust neuronal dynamics in premotor cortex during motor planning",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000011",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 32.44,
+      "n_subjects": 19,
+      "species": [
+        "House mouse"
+      ],
+      "source_modalities": [
+        "electrophysiological approach",
+        "behavioral approach"
+      ],
+      "raw_keywords": "Robust neuronal dynamics in premotor cortex during motor planning Data from \"Robust neuronal dynamics in premotor cortex during motor planning\" Nature 2016 electrophysiological approach behavioral approach behavioral technique surgical technique spike sorting technique BehavioralEvents ElectrodeGroup Units BehavioralTimeSeries"
+    },
+    {
+      "id": "dandi:000012",
+      "name": "Kriegstein2020",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000012",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 0.49,
+      "n_subjects": 4,
+      "species": [
+        "Human"
+      ],
+      "source_modalities": [
+        "electrophysiological approach"
+      ],
+      "raw_keywords": "Kriegstein2020 Data from the Kriegstein Lab as part of the BICCN electrophysiological approach voltage clamp technique VoltageClampStimulusSeries VoltageClampSeries"
+    },
+    {
+      "id": "dandi:000013",
+      "name": "Low-noise encoding of active touch by layer 4 in the somatosensory cortex",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000013",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 11.41,
+      "n_subjects": 23,
+      "species": [
+        "House mouse"
+      ],
+      "source_modalities": [
+        "electrophysiological approach",
+        "behavioral approach"
+      ],
+      "raw_keywords": "Low-noise encoding of active touch by layer 4 in the somatosensory cortex Data from \"Low-noise encoding of active touch by layer 4 in the somatosensory cortex\" Hires, Gutnisky et al. Elife 2015 electrophysiological approach behavioral approach behavioral technique patch clamp technique current clamp technique BehavioralTimeSeries CurrentClampSeries PatchClampSeries"
+    },
+    {
+      "id": "dandi:000015",
+      "name": "A Map of Anticipatory Activity in Mouse Motor Cortex",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000015",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 17.16,
+      "n_subjects": 6,
+      "species": [
+        "House mouse"
+      ],
+      "source_modalities": [
+        "behavioral approach",
+        "microscopy approach; cell population imaging"
+      ],
+      "raw_keywords": "A Map of Anticipatory Activity in Mouse Motor Cortex Data from \"A Map of Anticipatory Activity in Mouse Motor Cortex\" Chen et al. Neuron 2017 behavioral approach microscopy approach; cell population imaging behavioral technique BehavioralEvents PlaneSegmentation"
+    },
+    {
+      "id": "dandi:000016",
+      "name": "Excitatory and inhibitory subnetworks are equally selective during decision-making and emerge simultaneously during learning",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000016",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 62.57,
+      "n_subjects": 4,
+      "species": [],
+      "source_modalities": [
+        "microscopy approach; cell population imaging",
+        "behavioral approach"
+      ],
+      "raw_keywords": "Excitatory and inhibitory subnetworks are equally selective during decision-making and emerge simultaneously during learning This package contains data, in NWB (Neurodata Without Borders) format, from the 4 mice included in \"Najafi, Farzaneh, Gamaleldin F. Elsayed, Robin Cao, Eftychios Pnevmatikakis, Peter E. Latham, John P. Cunningham, and Anne K. Churchland. \"Excitatory and inhibitory subnetworks are equally selective during decision-making and emerge simultaneously during learning.\" Neuron 105, no. 1 (2020): 165-179.” Each NWB file represents the data and metadata associated with one recording session. In each NWB file, the metadata related to the session (mouse name, session date/time, lab/institution name, etc.) can be found under \"general\". Information related to ROI-segmentation such as ROI mask, ROI type (excitatory or inhibitory), poor or good quality, etc. can be found under \"modules/Image-Segmentation/pln-seg\". Trial information (e.g. start, end times, trial types, trial outcomes, etc.) can be found under \"trials\". Recorded trial-segmented neuronal responses aligned to different time event (e.g. stimulus start, animal choice, etc.) can be found under \"modules/ Trial-based-Segmentation\". A jupyter notebook presenting in detail how to work with NWB files is provided at https://github.com/ttngu207/najafi-2018-nwb/blob/master/notebooks/Najafi-2018_example.ipynb. decision-making learning calcium imaging excitatory neurons inhibitory neurons posterior parietal cortex microscopy approach; cell population imaging behavioral approach behavioral technique BehavioralTimeSeries PlaneSegmentation"
+    },
+    {
+      "id": "dandi:000017",
+      "name": "Distributed coding of choice, action and engagement across the mouse brain",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000017",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 14.68,
+      "n_subjects": 10,
+      "species": [
+        "House mouse"
+      ],
+      "source_modalities": [
+        "electrophysiological approach",
+        "behavioral approach"
+      ],
+      "raw_keywords": "Distributed coding of choice, action and engagement across the mouse brain Data from \"Distributed coding of choice, action and engagement across the mouse brain\" Steinmetz et. al Nature 2019 neuropixels electrophysiological approach behavioral approach analytical technique spike sorting technique behavioral technique surgical technique ProcessingModule PupilTracking BehavioralEpochs Units BehavioralEvents BehavioralTimeSeries ElectrodeGroup"
+    },
+    {
+      "id": "dandi:000018",
+      "name": "Mouse Spinal Cord Ephys Dataset",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000018",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": null,
+      "size_gb": null,
+      "n_subjects": null,
+      "species": [],
+      "source_modalities": [],
+      "raw_keywords": "Mouse Spinal Cord Ephys Dataset Electrophysiological data obtained in 1U01MH116990-01"
+    },
+    {
+      "id": "dandi:000019",
+      "name": "Human ECoG speaking consonant-vowel syllables",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000019",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 55.59,
+      "n_subjects": 4,
+      "species": [
+        "Human"
+      ],
+      "source_modalities": [
+        "electrophysiological approach"
+      ],
+      "raw_keywords": "Human ECoG speaking consonant-vowel syllables The enclosed data is collected using a high-density 256-channel electrocorticography (ECoG) array implanted in human patients during treatment for epilepsy. The subjects are reading aloud consonant-vowel syllables from a list. The data was collected by Dr. Edward Chang and Dr. Kristofer Bouchard at the University of California, San Francisco, and curated by Dr. Kristofer Bouchard and Dr. Benjamin Dichter.\n\n\nData is organized by subject ID, and each file is a continuous recording session in Neurodata Without Borders (NWB) 2.0 format. Voltage traces are included for each of the recorded 256 channels. Microphone signal was recorded at the time but is removed for HIPAA compliance. Detailed hand-marked annotations are provided which mark what syllable was said, and the times of the start, consonant-vowel transition, and end of each syllable. A rest-period time is also included when the subject was silent, which can be used as a baseline. Hand-marked anatomical labels are included for electrodes in the relevant brain regions. All dates have been removed for HIPAA compliance and replaced with Jan 1, 1900. electrocorticography (ECoG) speech production electrophysiological approach surgical technique multi electrode extracellular electrophysiology recording technique analytical technique fourier analysis technique ElectrodeGroup ElectricalSeries ProcessingModule Spectrum"
+    },
+    {
+      "id": "dandi:000020",
+      "name": "Patch-seq recordings from mouse visual cortex",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000020",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 141.86,
+      "n_subjects": 1040,
+      "species": [
+        "House mouse"
+      ],
+      "source_modalities": [],
+      "raw_keywords": "Patch-seq recordings from mouse visual cortex Whole-cell Patch-seq recordings from neurons of the mouse visual cortex from the Allen Institute for Brain Science, released in June 2020. The majority of cells in this dataset are GABAergic interneurons, but there are also a small number of glutamatergic neurons from layer 2/3 of the mouse visual cortex. Patch-seq mouse visual cortex interneuron analytical technique ProcessingModule"
+    },
+    {
+      "id": "dandi:000021",
+      "name": "Allen Institute - Visual Coding - Neuropixels (Brain Observatory 1.1 Stimulus Set)",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000021",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 477.56,
+      "n_subjects": 32,
+      "species": [
+        "House mouse"
+      ],
+      "source_modalities": [
+        "electrophysiological approach"
+      ],
+      "raw_keywords": "Allen Institute - Visual Coding - Neuropixels (Brain Observatory 1.1 Stimulus Set) Allen Institute October 2019 Mouse extracellular electrophysiology data approximately matching two-photon brain observatory stimulus set. \n\nFor more information, see https://portal.brain-map.org/explore/circuits/visual-coding-neuropixels\n\nData are subject to Allen Institute terms of use, available at: http://www.alleninstitute.org/legal/terms-use/ electrophysiology life sciences machine learning neurobiology signal processing electrophysiological approach analytical technique signal filtering technique spike sorting technique ProcessingModule LFP Units"
+    },
+    {
+      "id": "dandi:000022",
+      "name": "Allen Institute - Visual Coding - Neuropixels (Functional Connectivity Stimulus Set)",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000022",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 374.96,
+      "n_subjects": 26,
+      "species": [
+        "House mouse"
+      ],
+      "source_modalities": [
+        "electrophysiological approach"
+      ],
+      "raw_keywords": "Allen Institute - Visual Coding - Neuropixels (Functional Connectivity Stimulus Set) Allen Institute October 2019 Mouse extracellular electrophysiology data, collected under analogous conditions to the two-photon Brain Observatory imaging experiments, with mice shown a subset of stimuli with a higher number of repeats. \n\nFor more information, see https://portal.brain-map.org/explore/circuits/visual-coding-neuropixels\n\nData are subject to Allen Institute Terms of Use policy, available at: http://www.alleninstitute.org/legal/terms-use/\n electrophysiology life sciences machine learning neurobiology signal processing electrophysiological approach analytical technique signal filtering technique spike sorting technique LFP ProcessingModule Units"
+    },
+    {
+      "id": "dandi:000023",
+      "name": "Patch-seq recordings from human cortex (June 2020)",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000023",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 12.4,
+      "n_subjects": 56,
+      "species": [
+        "Human"
+      ],
+      "source_modalities": [],
+      "raw_keywords": "Patch-seq recordings from human cortex (June 2020) Whole-cell Patch-seq recordings from neurons of the human neocortex from the Allen Institute for Brain Science, released in June 2020. Patch-seq human neocortex  layer 2/3 analytical technique ProcessingModule"
+    },
+    {
+      "id": "dandi:000024",
+      "name": "LFP & MUA from BF",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000024",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": null,
+      "size_gb": null,
+      "n_subjects": null,
+      "species": [],
+      "source_modalities": [],
+      "raw_keywords": "LFP & MUA from BF billateral LFP recordings from barrel field of rats during bi- and unilateral whiskers stimulation LFP, BF, interhemispheric"
+    },
+    {
+      "id": "dandi:000025",
+      "name": "Example intracellular ephys data from LNMC & BBP",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000025",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 0.01,
+      "n_subjects": 1,
+      "species": [
+        "Rattus norvegicus - Norway rat"
+      ],
+      "source_modalities": [
+        "electrophysiological approach"
+      ],
+      "raw_keywords": "Example intracellular ephys data from LNMC & BBP This is a single session showing example intracellular electrophysiology data collected at the Laboratory of Neural Microcircuitry, EPFL. This session holds a variety of different stimulation patterns. \n\nIt also serves as an example of the hierarchy of metadata tables (/general/intracellular_ephys/) and groups (/data_organization) storing sweeps of a complex experimental protocol.\n\nLoad this file in pynwb with load_namespaces = True.\n electrophysiological approach current clamp technique voltage clamp technique VoltageClampSeries CurrentClampStimulusSeries VoltageClampStimulusSeries CurrentClampSeries"
+    },
+    {
+      "id": "dandi:000026",
+      "name": "Human brain cell census for BA 44/45",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000026",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 38505.01,
+      "n_subjects": 20,
+      "species": [],
+      "source_modalities": [],
+      "raw_keywords": "Human brain cell census for BA 44/45 Magnetic resonance imaging (MRI) is used to establish a macroscopic reference coordinate system of laminar and cytoarchitectural boundaries. Cell counting is obtained with both traditional immunohistochemistry, to provide a stereological gold standard, and with a custom-made inverted confocal light-sheet fluorescence microscope (LSM) for 3D imaging at cellular resolution. Finally, polarization-sensitive optical coherence tomography (PSOCT) enables registration of the distorted histological cell typing obtained with LSM to the MRI-based atlas coordinate system. multi-modal imaging MRI OCT SPIM human cortex Broca's area Motor cortex Stereology"
+    },
+    {
+      "id": "dandi:000027",
+      "name": "Test dataset for testing dandi-cli.",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000027",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC0-1.0",
+      "size_gb": 0.0,
+      "n_subjects": 2,
+      "species": [
+        "Brown rat"
+      ],
+      "source_modalities": [],
+      "raw_keywords": "Test dataset for testing dandi-cli. Should be ignored by regular mortals.\n\nATM contains only a few files from http://github.com/dandi-datasets/nwb_test_data which more or less appropriate (do not lack critical metadata) for testing development"
+    },
+    {
+      "id": "dandi:000028",
+      "name": "Simulated cortical Neuropixels recording with ground truth",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000028",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": null,
+      "size_gb": 42.94,
+      "n_subjects": 2,
+      "species": [
+        "House mouse"
+      ],
+      "source_modalities": [
+        "electrophysiological approach"
+      ],
+      "raw_keywords": "Simulated cortical Neuropixels recording with ground truth A 10 minute Neuropixels recording simulated using the MEArec Python package (Buccino et al., 2020). The recording contains the spiking activity of 250 biophysically detailed neurons (200 excitatory and 50 inhibitory cells from the Neocortical Micro Circuit Portal with independent Poisson firing patterns, and additive Gaussian noise with 10uV standard deviation. electrophysiological approach multi electrode extracellular electrophysiology recording technique surgical technique spike sorting technique ElectrodeGroup ElectricalSeries Units"
+    },
+    {
+      "id": "dandi:000029",
+      "name": "Test dataset for development purposes",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000029",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 0.04,
+      "n_subjects": 5,
+      "species": [
+        "Macaca mulatta - Rhesus monkey",
+        "Mus musculus - House mouse",
+        "Rattus norvegicus - Norway rat"
+      ],
+      "source_modalities": [
+        "electrophysiological approach",
+        "behavioral approach"
+      ],
+      "raw_keywords": "Test dataset for development purposes Should be ignored by regular mojgjhhj.  fjrtalddgdfgdfgs, and not relied upon being static or ever correct.\nДолжно быть введено на Английском, но почему бы нам не проверить всю эту кухню \nΔЙקم๗あ\nabcdefghi development electrophysiological approach behavioral approach analytical technique surgical technique spike sorting technique behavioral technique ProcessingModule ElectrodeGroup BehavioralEvents Units"
+    },
+    {
+      "id": "dandi:000030",
+      "name": "Allen Brain Observatory Neuropixels recording",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000030",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": null,
+      "size_gb": null,
+      "n_subjects": null,
+      "species": [],
+      "source_modalities": [],
+      "raw_keywords": "Allen Brain Observatory Neuropixels recording A Neuropixels recording from a head-fixed mouse acquired at the Allen Institute for Brain Science. The recording has a duration of 15 minutes, 246 active recording channels (the remaining of the 384 Neuropixels channels were either not inserted in the brain tissue or below a firing rate of 0.1~Hz), and a sampling frequency of 30~kHz. The probe records from part of the cortex (V1), the hippocampus (CA1), the dentate gyrus, and the thalamus (LP)."
+    },
+    {
+      "id": "dandi:000031",
+      "name": "ABC",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000031",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": null,
+      "size_gb": null,
+      "n_subjects": null,
+      "species": [],
+      "source_modalities": [],
+      "raw_keywords": "ABC ABC"
+    },
+    {
+      "id": "dandi:000033",
+      "name": "Test-2 dataset",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000033",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": null,
+      "size_gb": null,
+      "n_subjects": null,
+      "species": [],
+      "source_modalities": [],
+      "raw_keywords": "Test-2 dataset Test-2 description"
+    },
+    {
+      "id": "dandi:000034",
+      "name": "SpikeInterface, a unified framework for spike sorting",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000034",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 74.35,
+      "n_subjects": 4,
+      "species": [
+        "House mouse"
+      ],
+      "source_modalities": [
+        "electrophysiological approach"
+      ],
+      "raw_keywords": "SpikeInterface, a unified framework for spike sorting SpikeInterface is a Python framework designed to make the analysis of extracellular electrophysiology data more accessible and standardized. The SpikeInterface documentation can be found at https://spikeinterface.readthedocs.io/en/latest/.\n\nThis dataset contains all recordings analysed in the paper: \"SpikeInterface, a unified framework for spike sorting.\" Alessio P. Buccino, Cole L. Hurwitz, Samuel Garcia, Jeremy Magland, Joshua H. Siegle, Roger Hurwitz, Matthias H. Hennig, eLife - doi: https://doi.org/10.7554/eLife.61834;  Spike Sorting extracellular electrophysiology electrophysiological approach multi electrode extracellular electrophysiology recording technique surgical technique spike sorting technique ElectrodeGroup Units ElectricalSeries"
+    },
+    {
+      "id": "dandi:000035",
+      "name": "Temperature-controlled intracellular Patch-seq recordings in mouse motor cortex",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000035",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 1.66,
+      "n_subjects": 8,
+      "species": [
+        "House mouse"
+      ],
+      "source_modalities": [],
+      "raw_keywords": "Temperature-controlled intracellular Patch-seq recordings in mouse motor cortex  We used Patch-seq to combine patch-clamp recording, biocytin staining, and single-cell RNA sequencing of over 1300 neurons in adult mouse motor cortex, providing a comprehensive morpho-electric annotation of almost all transcriptomically defined neural cell types. This dataset contains rectangular stimulation of cells under temperature-controlled conditions (34 ℃). See Dandiset #8 for the main dataset, recorded under the room temperature. Patch-seq mouse cortex motor cortex"
+    },
+    {
+      "id": "dandi:000036",
+      "name": "Allen Institute Openscope - Measuring Stimulus-Evoked Neurophysiological Differentiation in Distinct Populations of Neurons in Mouse Visual Cortex",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000036",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 79.77,
+      "n_subjects": 9,
+      "species": [],
+      "source_modalities": [
+        "microscopy approach; cell population imaging",
+        "behavioral approach"
+      ],
+      "raw_keywords": "Allen Institute Openscope - Measuring Stimulus-Evoked Neurophysiological Differentiation in Distinct Populations of Neurons in Mouse Visual Cortex Despite significant progress in understanding neural coding, it remains unclear how the coordinated activity of large populations of neurons relates to what an observer actually perceives. Since neurophysiological differences must underlie differences among percepts, differentiation analysis-quantifying distinct patterns of neurophysiological activity-has been proposed as an \"inside-out\" approach that addresses this question. This methodology contrasts with \"outside-in\" approaches such as feature tuning and decoding analyses, which are defined in terms of extrinsic experimental variables. Here, we used two-photon calcium imaging in mice of both sexes to systematically survey stimulus-evoked neurophysiological differentiation (ND) in excitatory neuronal populations in layers (L)2/3, L4, and L5 across five visual cortical areas (primary, lateromedial, anterolateral, posteromedial, and anteromedial) in response to naturalistic and phase-scrambled movie stimuli. We find that unscrambled stimuli evoke greater ND than scrambled stimuli specifically in L2/3 of the anterolateral and anteromedial areas, and that this effect is modulated by arousal state and locomotion. By contrast, decoding performance was far above chance and did not vary substantially across areas and layers. Differentiation also differed within the unscrambled stimulus set, suggesting that differentiation analysis may be used to probe the ethological relevance of individual stimuli.\n\nFor more details, consult the associated publication : https://doi.org/10.1523/eneuro.0280-21.2021 two photon imaging visual stimuli mice openscope microscopy approach; cell population imaging behavioral approach behavioral technique BehavioralTimeSeries PlaneSegmentation"
+    },
+    {
+      "id": "dandi:000037",
+      "name": "Allen Institute Openscope - Responses to inconsistent stimuli in somata and distal apical dendrites in primary visual cortex",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000037",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 2484.97,
+      "n_subjects": 13,
+      "species": [
+        "Mus musculus - House mouse"
+      ],
+      "source_modalities": [
+        "microscopy approach; cell population imaging",
+        "behavioral approach"
+      ],
+      "raw_keywords": "Allen Institute Openscope - Responses to inconsistent stimuli in somata and distal apical dendrites in primary visual cortex This dataset was collected for the Credit Assignment project, as part of the Allen Institute for Brain Science's OpenScope project. The most up-to-date links to the publications associated with this dataset (a dataset descriptor paper and an analysis paper) can be found by going to the metadata Github repository, linked below.\n\nBriefly, mice were habituated to head-fixation on a running disc over a period of 11 days. Over the last 6 days, mice were presented with repeating stimulus sequences, with consistent features. These sessions are not included in the dataset, as imaging was not performed. Following habituation, sequences with inconsistent features were introduced over three sessions, while two-photon calcium imaging was performed in pyramidal neurons of primary visual cortex (VisP). Specifically, recordings for each mouse were made in one of four planes: L2/3 somata, L5 somata, L2/3 distal apical dendrites or L5 distal apical dendrites. As mice gained experience with the inconsistent sequences, responses to these events were found to evolve in opposite ways in the dendritic and somatic compartments.\n\nThe dataset includes 50 sessions total, recorded in 13 subjects, with at least 3 sessions per subject. Each session file includes: **(1)** ROI dF/F traces, **(2)** ROI masks, **(3)** ROI tracking information (where applicable), **(4)** running velocity traces, **(5)** pupil diameter traces, **(6)** pupil centroid position traces in x and y, **(7)** stimulus parameters. Note that gaze was not computed for this dataset. What is provided is the position of the pupil centroid in the pupil recording videos. In addition, a second, slightly larger version of each file was created, also including: **(8)** stimulus frame images (identifiable by `+image` in the file name). Lastly, a third, much larger version of each file was created, also including: **(9)** the motion corrected imaging stack (identifiable by `_obj-raw` in the file name).\n\nCertain sessions in this dataset were excluded from our analyses for quality control reasons. They are provided here, as the reasons we excluded them from our analyses may not pose a problem for all use cases. The metadata Github repository, linked below, provides detailed information about each session. \n\nRelease notes for each version of the dataset are provided in the CHANGES file. learning neocortex pyramidal neurons distal apical dendrites somata L2/3 L5 two-photon calcium imaging mouse VisP prediction credit assignment microscopy approach; cell population imaging behavioral approach analytical technique surgical technique behavioral technique two-photon microscopy technique ProcessingModule SpatialSeries PlaneSegmentation OpticalChannel BehavioralTimeSeries ImagingPlane PupilTracking TwoPhotonSeries"
+    },
+    {
+      "id": "dandi:000038",
+      "name": "Testytest",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000038",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": null,
+      "size_gb": null,
+      "n_subjects": null,
+      "species": [],
+      "source_modalities": [],
+      "raw_keywords": "Testytest I am just wondering what happens after I do thiis"
+    },
+    {
+      "id": "dandi:000039",
+      "name": "Allen Institute – Contrast tuning in mouse visual cortex with calcium imaging",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000039",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 22.61,
+      "n_subjects": 32,
+      "species": [
+        "House mouse"
+      ],
+      "source_modalities": [
+        "electrophysiological approach",
+        "microscopy approach; cell population imaging",
+        "behavioral approach"
+      ],
+      "raw_keywords": "Allen Institute – Contrast tuning in mouse visual cortex with calcium imaging A two photon calcium imaging dataset from Allen Institute measuring responses to full-field drifting gratings (approx. 120x90 degrees of visual space) of 8 directions and 6 contrasts (5%, 10%, 20%, 40%, 60%, 80%). Mouse Cre lines expressing GCaMP6f were imaged to record responses of   pyramidal neurons across cortical layers (Cux2: layer 2/3; Rorb: layer 4; Rbp4: layer 5; Ntsr1: layer 6) as well as inhibitory interneurons (Vip and Sst). All experimental sessions took place on the same data collection pipeline as the Allen Brain Observatory (see http://observatory.brain-map.org/visualcoding) and have the same visual stimulus monitor calibration and positioning, two photon imaging systems and image processing pipeline, and running wheel to track locomotion.\n\n Data are subject to Allen Institute Terms of Use policy, available at: http://www.alleninstitute.org/legal/terms-use/ vision visual cortex inhibition inhibitory circuits circuit dynamics gain control electrophysiological approach microscopy approach; cell population imaging behavioral approach two-photon microscopy technique spike sorting technique behavioral technique Units PlaneSegmentation TwoPhotonSeries BehavioralTimeSeries"
+    },
+    {
+      "id": "dandi:000040",
+      "name": "Neuropixels recordings in mouse visual system",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000040",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC0-1.0",
+      "size_gb": null,
+      "n_subjects": null,
+      "species": [],
+      "source_modalities": [],
+      "raw_keywords": "Neuropixels recordings in mouse visual system This dataset contains electrophysiological recordings in mouse visual system collected at Allen Institute.  Neuropixels"
+    },
+    {
+      "id": "dandi:000041",
+      "name": "Network Homeostasis and State Dynamics of Neocortical Sleep",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000041",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 149.5,
+      "n_subjects": 10,
+      "species": [
+        "Rattus norvegicus - Norway rat"
+      ],
+      "source_modalities": [
+        "electrophysiological approach"
+      ],
+      "raw_keywords": "Network Homeostasis and State Dynamics of Neocortical Sleep Data was recorded using silicon probe electrodes in the frontal cortices of male Long Evans rats between 4-7 months of age. The design was to have no specific behavior, task or stimulus, rather the animal was left alone in it’s home cage (which it lives in at all\ntimes). Data includes both local field potentials (LFP) and spikes. 11 total animals, 27 recording sessions, 1360 total units recorded, 1121 units considered stable, 995 putative excitatory units and 126 putative inhibitory units. Only recordings including a “WAKE-SLEEP” episode wherein at least 7 minutes of wake are followed by 20 minutes of sleep. On average 2 such WAKE-SLEEP episodes per recording session.  Firing patterns Sleep/awake states Sleep stages Homeostasis extracellular electrophysiology silicon probes LFP spike sorting electrophysiological approach signal filtering technique analytical technique fourier analysis technique spike sorting technique surgical technique multi electrode extracellular electrophysiology recording technique DecompositionSeries LFP SpikeEventSeries ElectricalSeries ProcessingModule Units ElectrodeGroup"
+    },
+    {
+      "id": "dandi:000042",
+      "name": "Allen Institute Openscope - Meaningful project  - Full movies",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000042",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": null,
+      "size_gb": null,
+      "n_subjects": null,
+      "species": [],
+      "source_modalities": [],
+      "raw_keywords": "Allen Institute Openscope - Meaningful project  - Full movies  The meaningful project characterized the preferences of mice visual cortical areas for natural images. This dataset contains full motion-corrected movies and each NWB file is therefore about 60GB."
+    },
+    {
+      "id": "dandi:000043",
+      "name": "Human, macaque, and mouse L5 pyramidal neuron physiology",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000043",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 3.27,
+      "n_subjects": 22,
+      "species": [
+        "House mouse",
+        "Human",
+        "Rhesus monkey"
+      ],
+      "source_modalities": [],
+      "raw_keywords": "Human, macaque, and mouse L5 pyramidal neuron physiology Patch clamp recordings from human premotor cortex, macaque M1 and mouse MOp. Patch-seq Motor cortex Betz cell Human Macaque Mouse"
+    },
+    {
+      "id": "dandi:000044",
+      "name": "Diversity in neural firing dynamics supports both rigid and learned hippocampal sequences",
+      "source": {
+        "url": "https://dandiarchive.org/dandiset/000044",
+        "repository": "DANDI"
+      },
+      "access": "open",
+      "license": "spdx:CC-BY-4.0",
+      "size_gb": 73.39,
+      "n_subjects": 4,
+      "species": [
+        "Rattus norvegicus - Norway rat"
+      ],
+      "source_modalities": [
+        "electrophysiological approach",
+        "behavioral approach"
+      ],
+      "raw_keywords": "Diversity in neural firing dynamics supports both rigid and learned hippocampal sequences This data set is composed of eight bilateral silicon-probe multi-cellular electrophysiological recordings performed on four male Long-Evans rats in the Buzsáki lab at NYU. These recordings were performed to assess the effect of novel spatial learning on hippocampal CA1 neural firing and LFP patterns in naïve animals. Each session consisted of a long (~4 hour) PRE rest/sleep epoch home-cage recordings performed in a familiar room, followed by a Novel MAZE running epoch (~45 minutes) in which the animals were transferred to a novel room, and water-rewarded to run on a novel maze. These mazes were either A) a wooden 1.6m linear platform, B) a wooden 1m diameter circular platform or C) a 2m metal linear platform. Animals were rewarded either at both ends of the linear platform, or at a predetermined location on the circular platform. The animal was gently encouraged to run unidirectionally on the circular platform. After the MAZE epochs the animals were transferred back to their home-cage in the familiar room where a long (~4 hour) POST rest/sleep was recorded. All eight sessions were concatenated from the PRE, MAZE, and POST recording epochs. In addition to hippocampal electrophysiological recordings, neck EMG and head-mounted accelerometer signals were recorded, and the animal’s position during MAZE running epochs was tracked via head-mounted LEDs. Place cell Memory consolidation Pyramidal cell Long-Evans rat Spatial learning Sharp wave ripples electrophysiological approach behavioral approach analytical technique spike sorting technique multi electrode extracellular electrophysiology recording technique behavioral technique surgical technique signal filtering technique LFP ElectrodeGroup ProcessingModule Units Position ElectricalSeries SpatialSeries"
+    }
+  ]
+}
