@@ -128,10 +128,18 @@ TAG_RULES: list[tuple[str, list[str]]] = [
 
 TARGET_MODALITIES = {"fmri", "eeg", "meg", "calcium_imaging", "electrophysiology", "connectomics"}
 
+VISUAL_STIMULUS_PATTERNS = [
+    r"\b(?:image|images|scene|scenes|visual|picture|pictures|photo|photos|movie|movies|video|videos|film|films|clip|clips|grating|gratings)\b",
+]
+
 
 def _match_any(text: str, patterns: list[str]) -> bool:
     t = (text or "").lower()
     return any(re.search(p, t) for p in patterns)
+
+
+def _is_visual_stimulus(text: str) -> bool:
+    return _match_any(text, VISUAL_STIMULUS_PATTERNS)
 
 
 def infer_modality(text: str) -> str | None:
@@ -151,9 +159,18 @@ def infer_pc_tags(text: str) -> dict[str, list[str]]:
             efficient.append(tag)
         else:
             predictive.append(tag)
+
+    eff = set(efficient)
+    pred = set(predictive)
+
+    # 规则推理：E3（刺激统计结构可用）是 E1 的语义细化——
+    # 自然刺激(E1) + 视觉/图像刺激 => 刺激统计可计算 => 补 E3。
+    if "E1" in eff and _is_visual_stimulus(text):
+        eff.add("E3")
+
     return {
-        "efficient_coding": sorted(set(efficient)),
-        "predictive_coding": sorted(set(predictive)),
+        "efficient_coding": sorted(eff),
+        "predictive_coding": sorted(pred),
     }
 
 

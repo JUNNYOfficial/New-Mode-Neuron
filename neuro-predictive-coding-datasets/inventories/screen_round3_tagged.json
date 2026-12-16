@@ -643,7 +643,8 @@
       "license_pending": true,
       "pc_criteria": {
         "efficient_coding": [
-          "E1"
+          "E1",
+          "E3"
         ],
         "predictive_coding": [
           "P1"
@@ -2300,7 +2301,8 @@
       "license_pending": true,
       "pc_criteria": {
         "efficient_coding": [
-          "E1"
+          "E1",
+          "E3"
         ],
         "predictive_coding": [
           "P1"
@@ -3095,7 +3097,8 @@
       "license_pending": false,
       "pc_criteria": {
         "efficient_coding": [
-          "E1"
+          "E1",
+          "E3"
         ],
         "predictive_coding": [
           "P1",

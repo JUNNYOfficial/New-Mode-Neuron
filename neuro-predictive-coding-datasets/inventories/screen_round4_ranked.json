@@ -21,7 +21,8 @@
       "license_pending": false,
       "pc_criteria": {
         "efficient_coding": [
-          "E1"
+          "E1",
+          "E3"
         ],
         "predictive_coding": [
           "P1",
@@ -29,12 +30,83 @@
           "P4"
         ]
       },
-      "conformance_score": 0.6,
+      "conformance_score": 0.733,
       "tags": [
         "E1",
+        "E3",
         "P1",
         "P3",
         "P4"
+      ],
+      "grade": "A"
+    },
+    {
+      "id": "openneuro:ds001132",
+      "name": "sherlock",
+      "source": {
+        "url": "https://openneuro.org/datasets/ds001132",
+        "repository": "OpenNeuro"
+      },
+      "access": "open",
+      "license": null,
+      "size_gb": null,
+      "n_subjects": null,
+      "species": [],
+      "source_modalities": [
+        "mri"
+      ],
+      "raw_keywords": "sherlock Sherlock This dataset is described in the paper:\n\"Shared experience, shared memory: a common structure for brain activity during naturalistic recall\"\nJanice Chen, Yuan Chang Leong, Kenneth A Norman, Uri Hasson. Paper available at https://www.nature.com/articles/nn.4450\n\nSixteen subjects watched the first 50 minutes of Episode 1 of BBC's Sherlock. (There are 17 described in the paper; 1 was removed for this dataset due to a small amount of missing data at the end of the movie scan.)\n\nThe movie was split into two parts of approximately equal length. Immediately afterward (a few minutes to set up the next scan, but no intervening task), subjects described aloud what they recalled from the movie. The movie was segmented into 50 scenes, and each subject's recall/description was segmented into the same scenes (for the scenes that they remembered). \nAfter preprocessing, subject-specific cropping of each file is required in order for the scene timestamps to apply.\n\nMovie data: Scan 1\nFor each subject, crop the data in the following way (TRs, not seconds):\nSubj\t\tCrop from beginning\t\tCrop from end\n     1    \t\t20     \t\t\t\t\t\t\t7\n     2    \t\t20     \t\t\t\t\t\t\t7\n     3    \t\t20     \t\t\t\t\t\t\t6\n     4     \t        6    \t\t\t\t\t\t\t      13\n     5    \t\t20     \t\t\t\t\t\t\t8\n     6    \t\t20     \t\t\t\t\t\t\t7\n     7    \t\t20     \t\t\t\t\t\t\t6\n     8    \t\t20     \t\t\t\t\t\t\t5\n     9    \t\t20     \t\t\t\t\t\t\t4\n    10    \t       20     \t\t\t\t\t\t\t6\n    11     \t       20     \t\t\t\t\t\t\t3\n    12    \t       20     \t\t\t\t\t\t\t5\n    13    \t       20     \t\t\t\t\t\t\t5\n    14    \t       20     \t\t\t\t\t\t\t6\n    15    \t       20     \t\t\t\t\t\t\t3\n    16    \t       20     \t\t\t\t\t\t\t5\nThis cropping results in data files that are 946 TRs for each subject.\n\nMovie data: Scan 2\nFor each subject, crop the data in the following way (TRs, not seconds):\nSubj\t\tCrop from beginning\t\tCrop from end\t\n     1    \t\t20    \t\t\t\t\t\t\t11\n     2    \t\t20     \t\t\t\t\t\t\t7\n     3    \t\t20     \t\t\t\t\t\t\t7\n     4         \t6     \t\t\t\t\t\t\t\t5\n     5    \t\t20     \t\t\t\t\t\t\t7\n     6    \t\t20     \t\t\t\t\t\t\t7\n     7    \t\t20    \t\t\t\t\t\t\t10\n     8    \t\t20     \t\t\t\t\t\t\t7\n     9    \t\t20     \t\t\t\t\t\t\t8\n    10    \t       20     \t\t\t\t\t\t\t8\n    11    \t       20     \t\t\t\t\t\t\t6\n    12    \t       20     \t\t\t\t\t\t\t7\n    13    \t       20     \t\t\t\t\t\t\t6\n    14    \t       20     \t\t\t\t\t\t\t4\n    15    \t       20     \t\t\t\t\t\t\t4\n    16    \t       20     \t\t\t\t\t\t\t6\nThis cropping results in data files that are 1030 TRs for each subject.\n\nRecall data: One scan\nFor each subject, crop the data in the following way (TRs, not seconds) (for negative values, add rather    free recall part 1 of Sherlock episode part 2 of Sherlock episode mri",
+      "modality": "fmri",
+      "license_pending": true,
+      "pc_criteria": {
+        "efficient_coding": [
+          "E1",
+          "E3"
+        ],
+        "predictive_coding": [
+          "P1"
+        ]
+      },
+      "conformance_score": 0.462,
+      "tags": [
+        "E1",
+        "E3",
+        "P1"
+      ],
+      "grade": "B"
+    },
+    {
+      "id": "openneuro:ds000233",
+      "name": "Neural responses to naturalistic clips of behaving animals in two different task contexts",
+      "source": {
+        "url": "https://openneuro.org/datasets/ds000233",
+        "repository": "OpenNeuro"
+      },
+      "access": "open",
+      "license": null,
+      "size_gb": null,
+      "n_subjects": null,
+      "species": [],
+      "source_modalities": [
+        "mri"
+      ],
+      "raw_keywords": "Neural responses to naturalistic clips of behaving animals in two different task contexts Neural responses to naturalistic clips of behaving animals in two different task contexts Source data (sourcedata/) may contain sensitive information and therefore not distributed publicly. The 40 video clip stimuli (MPEG-4 files) are distributed alongside the data in keeping with fair use provisions for non-commercial scholarly research (see stimuli/README.md for more information).\n\nNote that in constructing the trial order for one run (sub-rid0000*_task-beh_run-1_bold.nii.gz) an unintended collision occurred where a behavior repetition event interrupted a taxonomic repetition event. This means that one less taxonomic category repetition occurred in this run (3 in stead of 4), and the stimulus bird_eating_1.mp4 occurred 3 times instead of the intended 2 times in this run.\n\n   beh tax mri",
+      "modality": "fmri",
+      "license_pending": true,
+      "pc_criteria": {
+        "efficient_coding": [
+          "E1",
+          "E3"
+        ],
+        "predictive_coding": [
+          "P1"
+        ]
+      },
+      "conformance_score": 0.462,
+      "tags": [
+        "E1",
+        "E3",
+        "P1"
       ],
       "grade": "B"
     },
@@ -142,39 +214,6 @@
       "tags": [
         "P1",
         "P3"
-      ],
-      "grade": "C"
-    },
-    {
-      "id": "openneuro:ds001132",
-      "name": "sherlock",
-      "source": {
-        "url": "https://openneuro.org/datasets/ds001132",
-        "repository": "OpenNeuro"
-      },
-      "access": "open",
-      "license": null,
-      "size_gb": null,
-      "n_subjects": null,
-      "species": [],
-      "source_modalities": [
-        "mri"
-      ],
-      "raw_keywords": "sherlock Sherlock This dataset is described in the paper:\n\"Shared experience, shared memory: a common structure for brain activity during naturalistic recall\"\nJanice Chen, Yuan Chang Leong, Kenneth A Norman, Uri Hasson. Paper available at https://www.nature.com/articles/nn.4450\n\nSixteen subjects watched the first 50 minutes of Episode 1 of BBC's Sherlock. (There are 17 described in the paper; 1 was removed for this dataset due to a small amount of missing data at the end of the movie scan.)\n\nThe movie was split into two parts of approximately equal length. Immediately afterward (a few minutes to set up the next scan, but no intervening task), subjects described aloud what they recalled from the movie. The movie was segmented into 50 scenes, and each subject's recall/description was segmented into the same scenes (for the scenes that they remembered). \nAfter preprocessing, subject-specific cropping of each file is required in order for the scene timestamps to apply.\n\nMovie data: Scan 1\nFor each subject, crop the data in the following way (TRs, not seconds):\nSubj\t\tCrop from beginning\t\tCrop from end\n     1    \t\t20     \t\t\t\t\t\t\t7\n     2    \t\t20     \t\t\t\t\t\t\t7\n     3    \t\t20     \t\t\t\t\t\t\t6\n     4     \t        6    \t\t\t\t\t\t\t      13\n     5    \t\t20     \t\t\t\t\t\t\t8\n     6    \t\t20     \t\t\t\t\t\t\t7\n     7    \t\t20     \t\t\t\t\t\t\t6\n     8    \t\t20     \t\t\t\t\t\t\t5\n     9    \t\t20     \t\t\t\t\t\t\t4\n    10    \t       20     \t\t\t\t\t\t\t6\n    11     \t       20     \t\t\t\t\t\t\t3\n    12    \t       20     \t\t\t\t\t\t\t5\n    13    \t       20     \t\t\t\t\t\t\t5\n    14    \t       20     \t\t\t\t\t\t\t6\n    15    \t       20     \t\t\t\t\t\t\t3\n    16    \t       20     \t\t\t\t\t\t\t5\nThis cropping results in data files that are 946 TRs for each subject.\n\nMovie data: Scan 2\nFor each subject, crop the data in the following way (TRs, not seconds):\nSubj\t\tCrop from beginning\t\tCrop from end\t\n     1    \t\t20    \t\t\t\t\t\t\t11\n     2    \t\t20     \t\t\t\t\t\t\t7\n     3    \t\t20     \t\t\t\t\t\t\t7\n     4         \t6     \t\t\t\t\t\t\t\t5\n     5    \t\t20     \t\t\t\t\t\t\t7\n     6    \t\t20     \t\t\t\t\t\t\t7\n     7    \t\t20    \t\t\t\t\t\t\t10\n     8    \t\t20     \t\t\t\t\t\t\t7\n     9    \t\t20     \t\t\t\t\t\t\t8\n    10    \t       20     \t\t\t\t\t\t\t8\n    11    \t       20     \t\t\t\t\t\t\t6\n    12    \t       20     \t\t\t\t\t\t\t7\n    13    \t       20     \t\t\t\t\t\t\t6\n    14    \t       20     \t\t\t\t\t\t\t4\n    15    \t       20     \t\t\t\t\t\t\t4\n    16    \t       20     \t\t\t\t\t\t\t6\nThis cropping results in data files that are 1030 TRs for each subject.\n\nRecall data: One scan\nFor each subject, crop the data in the following way (TRs, not seconds) (for negative values, add rather    free recall part 1 of Sherlock episode part 2 of Sherlock episode mri",
-      "modality": "fmri",
-      "license_pending": true,
-      "pc_criteria": {
-        "efficient_coding": [
-          "E1"
-        ],
-        "predictive_coding": [
-          "P1"
-        ]
-      },
-      "conformance_score": 0.308,
-      "tags": [
-        "E1",
-        "P1"
       ],
       "grade": "C"
     },
@@ -463,39 +502,6 @@
       "tags": [
         "P1",
         "P3"
-      ],
-      "grade": "C"
-    },
-    {
-      "id": "openneuro:ds000233",
-      "name": "Neural responses to naturalistic clips of behaving animals in two different task contexts",
-      "source": {
-        "url": "https://openneuro.org/datasets/ds000233",
-        "repository": "OpenNeuro"
-      },
-      "access": "open",
-      "license": null,
-      "size_gb": null,
-      "n_subjects": null,
-      "species": [],
-      "source_modalities": [
-        "mri"
-      ],
-      "raw_keywords": "Neural responses to naturalistic clips of behaving animals in two different task contexts Neural responses to naturalistic clips of behaving animals in two different task contexts Source data (sourcedata/) may contain sensitive information and therefore not distributed publicly. The 40 video clip stimuli (MPEG-4 files) are distributed alongside the data in keeping with fair use provisions for non-commercial scholarly research (see stimuli/README.md for more information).\n\nNote that in constructing the trial order for one run (sub-rid0000*_task-beh_run-1_bold.nii.gz) an unintended collision occurred where a behavior repetition event interrupted a taxonomic repetition event. This means that one less taxonomic category repetition occurred in this run (3 in stead of 4), and the stimulus bird_eating_1.mp4 occurred 3 times instead of the intended 2 times in this run.\n\n   beh tax mri",
-      "modality": "fmri",
-      "license_pending": true,
-      "pc_criteria": {
-        "efficient_coding": [
-          "E1"
-        ],
-        "predictive_coding": [
-          "P1"
-        ]
-      },
-      "conformance_score": 0.308,
-      "tags": [
-        "E1",
-        "P1"
       ],
       "grade": "C"
     },

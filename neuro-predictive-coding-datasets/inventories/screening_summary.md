@@ -2,11 +2,12 @@
 
 | 评分 | 等级 | ID | 名称 | 模态 | 标签 | 许可 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0.6 | B | dandi:000036 | Allen Institute Openscope - Measuring St | calcium_imaging | E1,P1,P3,P4 | spdx:CC-BY-4.0 |
+| 0.733 | A | dandi:000036 | Allen Institute Openscope - Measuring St | calcium_imaging | E1,E3,P1,P3,P4 | spdx:CC-BY-4.0 |
+| 0.462 | B | openneuro:ds001132 | sherlock | fmri | E1,E3,P1 | 待核实 |
+| 0.462 | B | openneuro:ds000233 | Neural responses to naturalistic clips o | fmri | E1,E3,P1 | 待核实 |
 | 0.333 | C | dandi:000037 | Allen Institute Openscope - Responses to | calcium_imaging | P1,P2,P4,P5 | spdx:CC-BY-4.0 |
 | 0.333 | C | dandi:000039 | Allen Institute – Contrast tuning in mou | calcium_imaging | P3,P4 | spdx:CC-BY-4.0 |
 | 0.308 | C | openneuro:ds000102 | ds000102 | fmri | P1,P3 | 待核实 |
-| 0.308 | C | openneuro:ds001132 | sherlock | fmri | E1,P1 | 待核实 |
 | 0.308 | C | openneuro:ds001145 | Twilight Zone Movie Watching Dataset | fmri | P1,P3 | 待核实 |
 | 0.308 | C | openneuro:ds001168 | 7T resting state test-retest | fmri | P1,P3 | 待核实 |
 | 0.308 | C | openneuro:ds001233 | singleFingerRSA | fmri | P1,P5 | 待核实 |
@@ -16,7 +17,6 @@
 | 0.308 | C | openneuro:ds000237 | Phonological memory in sign language rel | fmri | P1,P3 | 待核实 |
 | 0.308 | C | openneuro:ds000205 | Affective Videos | fmri | P1,P3 | 待核实 |
 | 0.308 | C | openneuro:ds000223 | Magnitude Effect | fmri | P1,P3 | 待核实 |
-| 0.308 | C | openneuro:ds000233 | Neural responses to naturalistic clips o | fmri | E1,P1 | 待核实 |
 | 0.308 | C | openneuro:ds000243 | Washington University 120 | fmri | P1,P3 | 待核实 |
 | 0.231 | C | openneuro:ds001297 | Personally familiar faces | fmri | P2 | 待核实 |
 | 0.231 | C | openneuro:ds000116 | Auditory and Visual Oddball EEG-fMRI | fmri | P2 | 待核实 |
