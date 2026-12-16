@@ -130,6 +130,10 @@ VISUAL_STIMULUS_PATTERNS = [
     r"\b(?:image|images|scene|scenes|visual|picture|pictures|photo|photos|movie|movies|video|videos|film|films|clip|clips|grating|gratings)\b",
 ]
 
+AUDITORY_STIMULUS_PATTERNS = [
+    r"\b(?:sound|sounds|speech|audio|auditory|music|melody|voice|voices|tone|tones)\b",
+]
+
 
 def _match_any(text: str, patterns: list[str]) -> bool:
     t = (text or "").lower()
@@ -138,6 +142,10 @@ def _match_any(text: str, patterns: list[str]) -> bool:
 
 def _is_visual_stimulus(text: str) -> bool:
     return _match_any(text, VISUAL_STIMULUS_PATTERNS)
+
+
+def _is_auditory_stimulus(text: str) -> bool:
+    return _match_any(text, AUDITORY_STIMULUS_PATTERNS)
 
 
 def infer_modality(text: str) -> str | None:
@@ -150,12 +158,12 @@ def infer_modality(text: str) -> str | None:
 def _infer_e3(text: str, modality: str | None, eff: set[str]) -> bool:
     """基于模态的规则推理：E3（刺激统计结构可用）。
 
-    仅在成像类模态（fMRI / 钙成像）下，且「自然刺激(E1) + 视觉/图像刺激」成立时，
+    仅在成像类模态（fMRI / 钙成像）下，且「自然刺激(E1) + 视觉或听觉刺激」成立时，
     才推出 E3；其余模态不赋 E3。
     """
     if modality not in IMAGING_MODALITIES:
         return False
-    return "E1" in eff and _is_visual_stimulus(text)
+    return "E1" in eff and (_is_visual_stimulus(text) or _is_auditory_stimulus(text))
 
 
 def infer_pc_tags(text: str, modality: str | None = None) -> dict[str, list[str]]:
