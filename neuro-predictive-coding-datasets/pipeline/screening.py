@@ -54,10 +54,6 @@ TAG_RULES: list[tuple[str, list[str]]] = [
         [r"\bnaturalistic\b", r"\bnatural\s+(?:image|images|scene|scenes|sound|sounds|speech|movie|movies|video|videos|stimul\w*)\b"],
     ),
     (
-        "E3",
-        [r"\bnatural\s+(?:image|images|scene|scenes|sound|sounds|speech|visual)\b", r"\bnatural\s+statistic\w*\b"],
-    ),
-    (
         "P1",
         [
             r"\b(?:movie|movies|film|films|video|videos|speech|music|melody|narrative|story|stories|sentence|sentences|syllable|syllables|serial)\b",
@@ -151,6 +147,17 @@ def infer_modality(text: str) -> str | None:
     return None
 
 
+def _infer_e3(text: str, modality: str | None, eff: set[str]) -> bool:
+    """基于模态的规则推理：E3（刺激统计结构可用）。
+
+    仅在成像类模态（fMRI / 钙成像）下，且「自然刺激(E1) + 视觉/图像刺激」成立时，
+    才推出 E3；其余模态不赋 E3。
+    """
+    if modality not in IMAGING_MODALITIES:
+        return False
+    return "E1" in eff and _is_visual_stimulus(text)
+
+
 def infer_pc_tags(text: str, modality: str | None = None) -> dict[str, list[str]]:
     efficient: list[str] = []
     predictive: list[str] = []
@@ -165,14 +172,9 @@ def infer_pc_tags(text: str, modality: str | None = None) -> dict[str, list[str]
     eff = set(efficient)
     pred = set(predictive)
 
-    # 规则推理：E3（刺激统计结构可用）是 E1 的语义细化——
-    # 自然刺激(E1) + 视觉/图像刺激 => 刺激统计可计算 => 补 E3。
-    if "E1" in eff and _is_visual_stimulus(text):
+    # E3 不来自关键词，改由基于模态的规则推理给出。
+    if _infer_e3(text, modality, eff):
         eff.add("E3")
-
-    # E3 限定在成像类模态（fMRI / 钙成像）；非成像模态不保留 E3。
-    if modality is not None and modality not in IMAGING_MODALITIES:
-        eff.discard("E3")
 
     return {
         "efficient_coding": sorted(eff),
