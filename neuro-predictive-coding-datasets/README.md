@@ -1,4 +1,4 @@
-# neuro-predictive-coding-datasets
+# Neuro-predictive-coding-datasets
 
 面向 **AI for Science（神经科学）** 的数据集仓库，以 **高效编码（Efficient Coding）** 与 **预测编码（Predictive Coding）** 理论作为筛选与清洗标准，收集、规范化并维护可用于验证 / 训练相关模型的公开神经科学数据集。
 
@@ -14,7 +14,7 @@
 2. **一次清洗（初筛）**：去重 → 许可 / 伦理合规过滤 → 格式与元数据规范化 → 进入 `raw` 状态。
 3. **二次清洗（深度清洗）**：科学筛选（按 E/P 标准打标打分）→ 数据清洗（伪迹 / 坏段 / 去标识）→ 质量分级 → 进入 `verified` 状态并冻结发布。
 
-> 详见 [criteria/selection_criteria.md](criteria/selection_criteria.md) 与 [pipeline/cleaning_pipeline.md](pipeline/cleaning_pipeline.md)。
+> 详见 [criteria/selection\_criteria.md](criteria/selection_criteria.md) 与 [pipeline/cleaning\_pipeline.md](pipeline/cleaning_pipeline.md)。
 
 ## 目录结构
 

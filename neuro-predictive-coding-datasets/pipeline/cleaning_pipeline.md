@@ -61,3 +61,28 @@ flowchart TD
 
 - 每步清洗保留脚本、参数与版本（后续落在 `pipeline/` 代码中）。
 - 关键派生数据记录来源命令与哈希，保证 `raw → cleaned` 可追溯。
+
+## 代码骨架
+
+| 脚本 | 对应阶段 | 说明 |
+| --- | --- | --- |
+| `config.json` | 全局 | 路径、E/P 标签、模态适用标准、阈值与权重 |
+| `common.py` | 全局 | 配置加载、路径解析、日志、JSON 读写 |
+| `01_fetch.py` | 阶段一 1.1 | provider 注册表 + 候选入库（真实 provider 待实现，含 mock） |
+| `02_validate.py` | 阶段一 1.5 | manifest 校验（jsonschema，缺失时回退最小校验） |
+| `03_clean.py` | 阶段二 | 科学打分、一票否决、分模态清洗(桩)、质量报告 |
+
+CLI 示例：
+
+```bash
+# 检索候选
+python pipeline/01_fetch.py --list
+python pipeline/01_fetch.py --provider mock --query natural_scenes --out inventories/raw_candidates.json
+
+# 校验 manifest
+python pipeline/02_validate.py datasets/fmri_eeg_meg/<id>/manifest.json
+
+# 二次清洗
+python pipeline/03_clean.py --score-only datasets/fmri_eeg_meg/<id>/manifest.json
+python pipeline/03_clean.py datasets/fmri_eeg_meg/<id>/manifest.json
+```
