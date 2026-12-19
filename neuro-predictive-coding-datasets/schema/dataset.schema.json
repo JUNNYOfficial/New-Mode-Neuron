@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.org/neuro-predictive-coding-datasets/dataset.schema.json",
+  "title": "DatasetManifest",
+  "description": "高效/预测编码数据集仓库的统一元数据 schema",
+  "type": "object",
+  "required": ["dataset_id", "name", "source", "modality", "species", "license", "access", "cleaning_status"],
+  "properties": {
+    "dataset_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{2,63}$" },
+    "name": { "type": "string" },
+    "alias": { "type": "array", "items": { "type": "string" } },
+    "source": {
+      "type": "object",
+      "required": ["url"],
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "doi": { "type": "string" },
+        "repository": { "type": "string" }
+      }
+    },
+    "license": { "type": "string" },
+    "access": { "type": "string", "enum": ["open", "registered", "restricted"] },
+    "modality": { "type": "string", "enum": ["fmri", "eeg", "meg", "calcium_imaging", "electrophysiology", "connectomics", "multi_modal"] },
+    "species": { "type": "string", "enum": ["human", "mouse", "macaque", "drosophila", "zebrafish", "other"] },
+    "brain_region": { "type": "array", "items": { "type": "string" } },
+    "hierarchy": { "type": "string" },
+    "stimuli": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "array", "items": { "type": "string", "enum": ["natural_images", "natural_sound", "natural_speech", "movies", "oddball", "omission", "spontaneous", "synthetic", "other"] } },
+        "temporal_structure": { "type": "boolean" }
+      }
+    },
+    "neural_data": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["spikes", "lfp", "dff", "bold", "source_space", "sensor_space", "connectivity_matrix", "em", "other"] },
+        "n_subjects": { "type": "integer", "minimum": 0 },
+        "n_sessions": { "type": "integer", "minimum": 0 },
+        "n_units_channels": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "pc_criteria": {
+      "type": "object",
+      "properties": {
+        "efficient_coding": { "type": "array", "items": { "type": "string", "enum": ["E1", "E2", "E3", "E4"] } },
+        "predictive_coding": { "type": "array", "items": { "type": "string", "enum": ["P1", "P2", "P3", "P4", "P5"] } },
+        "conformance_score": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "cleaning_status": { "type": "string", "enum": ["raw", "ingested", "cleaned", "verified"] },
+    "quality_report": { "type": "string", "format": "uri-reference" },
+    "size_gb": { "type": "number", "minimum": 0 },
+    "format": { "type": "array", "items": { "type": "string" } },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": false
+}

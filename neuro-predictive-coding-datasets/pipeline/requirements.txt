@@ -1,0 +1,10 @@
+# 核心校验（可选，缺失时 02_validate.py 回退到最小校验）
+jsonschema>=4.0
+
+# 检索（01_fetch.py 真实 provider 实现时使用）
+requests>=2.28
+
+# 分模态数据清洗（03_clean.py 各 _clean_* 实现时按需安装）
+mne>=1.5
+nibabel>=5.0
+scipy>=1.10
